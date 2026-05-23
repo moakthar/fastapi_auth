@@ -53,7 +53,14 @@ def register(
     db.refresh(new_user)
 
     return {
-        "message": "User Registered Successfully"
+        "message": "User Registered Successfully",
+        "token_type": "bearer",
+        "status": "Registration Successful",
+        "user": {
+            "id": new_user.id,
+            "username": new_user.username,
+            "email": new_user.email
+        }
     }
 
 @router.post("/login")
@@ -88,7 +95,8 @@ def login(
     )
 
     refresh_token = create_refresh_token({
-        "sub": user.username
+        "sub": user.username,
+        "token": access_token,
     })
 
     return {
